@@ -1,7 +1,6 @@
 import streamlit as st
 import numpy as np
 from PIL import Image
-import tensorflow as tf
 from tensorflow.keras.models import load_model
 
 # Page Config
@@ -12,17 +11,11 @@ st.set_page_config(
 )
 
 # Load Model
-from tensorflow.keras.models import load_model
+@st.cache_resource
+def load_cnn_model():
+    return load_model("saved_models/scene_classifier.h5")
 
-model = load_model(
-    "saved_models/scene_classifier.h5"
-)
-
-model.save(
-    "saved_models/scene_classifier_small.h5",
-    include_optimizer=False
-)
-
+model = load_cnn_model()
 
 # Class Names
 class_names = [
@@ -59,9 +52,9 @@ if uploaded_file is not None:
 
     with col1:
         st.image(
-        image,
-        use_container_width=True
-    )
+            image,
+            caption="Uploaded Image"
+        )
 
     # Preprocess
     img = image.resize((150, 150))
