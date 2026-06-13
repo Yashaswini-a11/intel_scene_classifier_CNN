@@ -15,7 +15,7 @@ st.set_page_config(
 from tensorflow.keras.models import load_model
 
 model = load_model(
-    "saved_models/scene_classifier.keras"
+    "saved_models/scene_classifier.h5"
 )
 
 model.save(
