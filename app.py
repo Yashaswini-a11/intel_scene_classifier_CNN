@@ -59,10 +59,9 @@ if uploaded_file is not None:
 
     with col1:
         st.image(
-            image,
-            caption="Uploaded Image",
-            use_container_width=True
-        )
+        image,
+        use_container_width=True
+    )
 
     # Preprocess
     img = image.resize((150, 150))
